@@ -1,0 +1,42 @@
+# Selection Sort
+
+## Logic
+
+> Find the smallest element from the unsorted part and put it at the
+> first position of the unsorted part.
+
+### How I think about it
+
+- Maintain a `sortedPartIdx` — this is where the next smallest element should go.
+- Assume `sortedPartIdx` is the smallest element.
+- Traverse the remaining unsorted part and find the actual smallest element.
+- Swap the smallest element with `arr[sortedPartIdx]`.
+- Move `sortedPartIdx` forward.
+
+### Code
+
+```java
+public static void selectionSort(int[] arr, int n) {
+
+    int sortedPartIdx = 0;
+
+    for (int iteration = 0; iteration < n - 1; iteration++) {
+
+        int smallestElemtIdx = sortedPartIdx;
+
+        // Find smallest element in unsorted part
+        for (int i = sortedPartIdx + 1; i < n; i++) {
+            if (arr[smallestElemtIdx] > arr[i]) {
+                smallestElemtIdx = i;
+            }
+        }
+
+        // Put smallest element at the start of unsorted part
+        int temp = arr[sortedPartIdx];
+        arr[sortedPartIdx] = arr[smallestElemtIdx];
+        arr[smallestElemtIdx] = temp;
+
+        // Move sorted part forward
+        sortedPartIdx++;
+    }
+}
