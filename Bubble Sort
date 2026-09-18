@@ -1,0 +1,68 @@
+### Bubble Sort — My Logic
+
+**Thinking:**
+
+> 🫧 **Largest bubble will pop/bubble out first** → In every pass, the **largest unsorted element moves to the end**.
+
+### Implementation
+
+1. Traverse the array.
+2. Check adjacent elements:
+
+   ```java
+   if (arr[i] > arr[i + 1])
+   ```
+3. If left is greater → **swap**.
+4. Continue until the end of the **unsorted portion**.
+5. Repeat the process.
+
+### Optimization 1 — Reduce traversal
+
+After every pass, the largest element is already at its correct position.
+
+```java
+i < n - 1 - iteration
+```
+
+So, every next pass checks **one less element**.
+
+### Optimization 2 — Already sorted array
+
+Use a `flag`:
+
+```java
+boolean flag = false;
+```
+
+* Swap happens → `flag = true`
+* No swap in the entire pass → array is already sorted → `break`
+
+### Code
+
+```java
+public static void bubbleSort(int[] arr, int n) {
+
+    for (int iteration = 0; iteration < n - 1; iteration++) {
+
+        boolean flag = false;
+
+        for (int i = 0; i < n - 1 - iteration; i++) {
+
+            if (arr[i] > arr[i + 1]) {
+
+                int temp = arr[i];
+                arr[i] = arr[i + 1];
+                arr[i + 1] = temp;
+
+                flag = true;
+            }
+        }
+
+        if (!flag) break;
+    }
+}
+```
+
+**🔑 Remember:**
+
+> **Compare → Swap → Largest reaches end → Reduce range → No swap = Stop**
