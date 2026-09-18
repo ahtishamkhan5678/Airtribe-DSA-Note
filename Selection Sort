@@ -1,19 +1,39 @@
-# Selection Sort
+# Selection Sort — My Logic
 
-## Logic
+## Thinking
 
-> Find the smallest element from the unsorted part and put it at the
-> first position of the unsorted part.
+> 🎯 **Find the smallest element from the unsorted array → put it at the first position of the unsorted part.**
 
-### How I think about it
+## Implementation
 
-- Maintain a `sortedPartIdx` — this is where the next smallest element should go.
-- Assume `sortedPartIdx` is the smallest element.
-- Traverse the remaining unsorted part and find the actual smallest element.
-- Swap the smallest element with `arr[sortedPartIdx]`.
-- Move `sortedPartIdx` forward.
+1. Keep track of where the **sorted part starts**:
 
-### Code
+   ```java
+   int sortedPartIdx = 0;
+   ```
+
+2. Assume the first element of the unsorted part is the smallest:
+
+   ```java
+   int smallestElemtIdx = sortedPartIdx;
+   ```
+
+3. Traverse the remaining unsorted array and find the actual smallest:
+
+   ```java
+   if (arr[smallestElemtIdx] > arr[i])
+       smallestElemtIdx = i;
+   ```
+
+4. Swap the smallest element with the first element of the unsorted part.
+
+5. Move `sortedPartIdx` forward:
+
+   ```java
+   sortedPartIdx++;
+   ```
+
+## Code
 
 ```java
 public static void selectionSort(int[] arr, int n) {
@@ -26,17 +46,23 @@ public static void selectionSort(int[] arr, int n) {
 
         // Find smallest element in unsorted part
         for (int i = sortedPartIdx + 1; i < n; i++) {
+
             if (arr[smallestElemtIdx] > arr[i]) {
                 smallestElemtIdx = i;
             }
         }
 
-        // Put smallest element at the start of unsorted part
+        // Put smallest at the start of unsorted part
         int temp = arr[sortedPartIdx];
         arr[sortedPartIdx] = arr[smallestElemtIdx];
         arr[smallestElemtIdx] = temp;
 
-        // Move sorted part forward
+        // Grow sorted part
         sortedPartIdx++;
     }
 }
+```
+
+## 🔑 Remember
+
+> **Find minimum → Swap with first unsorted → Grow sorted part.**
