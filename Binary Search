@@ -1,0 +1,18 @@
+
+class Main {
+
+    public static int  binSearcRers(int []arr, int key, int s, int e){
+        if(s > e) return -1; 
+
+        int mid = (s + e )/ 2;
+
+        if(arr[mid] == key) return mid;
+        if(arr[mid] > key) return binSearcRers(arr, key, s, mid - 1);
+        return binSearcRers(arr, key, mid + 1, e);
+    }
+    public static void main(String[] args) {
+       int[] arr = {1,2,3,4,5,10,20,30,40,62};
+       int idx = binSearcRers(arr, 400, 0, arr.length-1);
+       System.out.println(idx);
+    }
+}
