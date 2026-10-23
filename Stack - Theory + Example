@@ -1,0 +1,32 @@
+Today we are learning about the stack DS : 
+
+It is a linear DS and it has non-indexed elements 
+
+There are the following operation of Stack are as 
+Push - to add the element 
+Peek - to check the top most element 
+Empty - check the stack are empty or not 
+Pop - use to remove the element from the stack
+
+
+Example 
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Stack<Integer> stack = new Stack<>();
+        stack.push(10);
+        stack.push(20);
+        stack.push(50);
+        stack.push(40);
+        // stack.pop();
+        
+        // System.out.println(stack.peek()); // 30
+
+        while(stack.empty()==false) {
+            System.out.println(stack.peek());
+            stack.pop();
+        }
+
+    }
+}
