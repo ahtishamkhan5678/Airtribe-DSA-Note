@@ -1,0 +1,37 @@
+class Solution {
+    public static int[] nextGreaterElements(int[] nums) {
+        int n = nums.length;
+        int[] res = new int[n];
+        Stack<Integer> stack = new Stack<>(); // Stores indices
+
+        // Pass 1: Find NGE in the normal array
+        for (int i = 0; i < n; i++) {
+            while (!stack.isEmpty() && nums[i] > nums[stack.peek()]) {
+                res[stack.pop()] = nums[i];
+            }
+            stack.push(i);
+        }
+
+        // Pass 2: Handle circular elements
+        for (int i = 0; i < n; i++) {
+            while (!stack.isEmpty() && nums[i] > nums[stack.peek()]) {
+                res[stack.pop()] = nums[i];
+            }
+        }
+
+        // Remaining elements have no NGE
+        while (!stack.isEmpty()) {
+            res[stack.pop()] = -1;
+        }
+
+        return res;
+    }
+}
+
+
+Quick revision notes
+- Stack stores indices, not values.
+- Pass 1: Find the NGE to the right.
+- Pass 2: Wrap around to the beginning to handle circular elements. Don't push indices again.
+- Final loop: Remaining indices get -1.
+Complexity: Time \(O(N)\) — each index is pushed and popped at most once. Space \(O(N)\).
