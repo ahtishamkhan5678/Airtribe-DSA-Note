@@ -1,0 +1,42 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+
+import java.util.*; 
+
+class Main {
+    public static int[] nextGreaterElements(int[] nums) {
+         int n = nums.length; 
+        Stack<Integer> stack = new Stack<>(); 
+
+        int[] res = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            if (stack.empty()) {
+                // the ith element can't act as NGE for anyone
+                stack.push(i); 
+            } else {
+                while (stack.empty() == false && nums[i] > nums[stack.peek()]) {
+                    res[stack.pop()] = nums[i]; 
+                }
+                stack.push(i); 
+            }
+        }
+
+        while (stack.empty() == false) {
+            res[stack.pop()] = -1; 
+        }
+
+        return res; 
+    }
+    
+    public static void main(String[] args) {
+        int[] arr = {4,3,5,6,7,2,1,8}; 
+        int[] res = nextGreaterElements(arr); 
+        int n = res.length; 
+        for (int i = 0; i < n; i++) {
+            System.out.print(res[i] + " ");
+        }
+    }
+
+    
+}
