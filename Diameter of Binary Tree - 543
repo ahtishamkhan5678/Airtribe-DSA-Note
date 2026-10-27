@@ -1,0 +1,29 @@
+class Solution {
+    public int maxDia = 0;
+    
+    int postOrderDepth(TreeNode root) {
+        if(root ==null) return 0;
+        int leftDepth = postOrderDepth(root.left);
+        int rightDepth = postOrderDepth(root.right);
+
+        int curDepth = Math.max(leftDepth, rightDepth) + 1;
+        return curDepth;
+    }
+
+    int diameter(TreeNode root){
+        if(root == null) return 0;
+        int leftDepth = diameter(root.left);
+        int rightDepth  = diameter(root.right);
+
+        int curDiameter = leftDepth + rightDepth;
+        this.maxDia = Math.max(curDiameter, this.maxDia);
+
+        return Math.max(leftDepth, rightDepth) + 1;
+    }
+
+    public int diameterOfBinaryTree(TreeNode root) {
+        this.maxDia = 0;
+        diameter(root);
+        return this.maxDia;
+    }
+}
