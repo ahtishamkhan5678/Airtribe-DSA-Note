@@ -1,0 +1,61 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+
+class Node {
+    public int data; 
+    public Node left; 
+    public Node right; 
+
+    Node(int data) {
+        this.data = data; 
+        this.left = null; 
+        this.right = null; 
+    }
+}
+
+class Main {
+    static void preOrder(Node root) {
+        if (root == null) return; // base case
+
+
+        System.out.println(root.data); // processing for current state; 
+        preOrder(root.left); 
+        preOrder(root.right); 
+
+        return; 
+    }
+
+
+    static void postOrder(Node root) {
+        if (root == null) return; // base case
+
+
+        
+        postOrder(root.left); 
+        postOrder(root.right); 
+        System.out.println(root.data); // processing for current state; 
+        
+        return; 
+    }
+
+    static void inOrder(Node root) {
+        if (root == null) return; // base case
+
+
+        
+        inOrder(root.left); 
+        System.out.println(root.data); // processing for current state; 
+        
+        inOrder(root.right); 
+        
+        return; 
+    }
+    public static void main(String[] args) {
+       Node root = new Node(10); 
+        root.left = new Node(20); 
+        root.right = new Node(30); 
+        root.left.left = new Node(21); 
+        inOrder(root); 
+        // System.out.println(root.left.left.data); 
+    }
+}
