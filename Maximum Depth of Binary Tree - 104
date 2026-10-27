@@ -1,0 +1,33 @@
+class Solution {
+
+    // TC: O(N)
+    public int maxDepth = 0; 
+
+    void preOrder(TreeNode root, int depth) {
+        if (root == null) return; // base case
+
+        this.maxDepth = Math.max(depth, this.maxDepth); 
+
+        preOrder(root.left, depth + 1); 
+        preOrder(root.right, depth + 1); 
+
+        return; 
+    }
+
+    int postOrder(TreeNode root) {
+        if (root == null) return 0; 
+
+        int leftDepth = postOrder(root.left); 
+        int rightDepth = postOrder(root.right); 
+
+        int curDepth = Math.max(leftDepth, rightDepth) + 1; 
+
+        return curDepth; 
+    }
+
+
+
+    public int maxDepth(TreeNode root) {
+        return postOrder(root); 
+    }
+}
