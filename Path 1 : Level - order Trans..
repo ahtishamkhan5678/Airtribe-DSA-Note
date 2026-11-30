@@ -1,0 +1,91 @@
+# Level Order Traversal (BFS)
+
+## 1. Observation
+
+- The node that enters the Queue first gets processed first (FIFO).
+- We process nodes level by level, from left to right.
+- When we process a node, we add its children to the Queue.
+- The children of the node processed first are added first, maintaining the relative order of traversal.
+
+## 2. Approach
+
+1. Initialize a Queue.
+2. Push the root node into the Queue.
+3. Traverse until the Queue is empty.
+   - Process the front node.
+   - Push its left child into the Queue (if exists).
+   - Push its right child into the Queue (if exists).
+4. Repeat until the Queue becomes empty.
+
+## 3. Implementation
+
+```java
+import java.util.*;
+
+class Node {
+    public int data;
+    public Node left;
+    public Node right;
+
+    public Node(int data) {
+        this.data = data;
+        this.left = null;
+        this.right = null;
+    }
+}
+
+class Main {
+
+    public static void levelOrderFlat(Node root) {
+
+        // 1. Initialize the Queue
+        Queue<Node> que = new ArrayDeque<>();
+
+        // 2. Push the root node
+        if (root == null) return;
+        que.add(root);
+
+        // 3. Traverse until Queue is empty
+        while (!que.isEmpty()) {
+
+            // 4. Process the front node
+            Node node = que.poll();
+            System.out.print(node.data + " ");
+
+            // 5. Push its children into the Queue
+            if (node.left != null) {
+                que.add(node.left);
+            }
+
+            if (node.right != null) {
+                que.add(node.right);
+            }
+        }
+
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+
+        Node root = new Node(10);
+
+        root.left = new Node(20);
+        root.right = new Node(30);
+        root.right.right = new Node(2);
+
+        levelOrderFlat(root);
+    }
+}
+```
+
+**Output:**
+```text
+10 20 30 2
+```
+
+## Complexity Analysis
+
+- **Time Complexity:** O(N) – Each node is processed exactly once.
+- **Space Complexity:** O(W) – Queue stores at most the maximum width of the tree.
+
+**Key Concept:** Queue follows FIFO (First In, First Out), which maintains the level-wise traversal order.
