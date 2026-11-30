@@ -1,0 +1,19 @@
+class Solution {
+    public int findKthLargest(int[] nums, int k) {
+        int len = nums.length; // define the len;
+
+        PriorityQueue<Integer> que = new PriorityQueue<>(); // initilized the que;
+
+        for(int i = 0; i < len; i++){
+
+            que.add(nums[i]); // adding here;
+
+            if(que.size() > k){
+                que.remove(); // removing here ;
+            }
+            
+        }
+
+        return que.remove();
+    }
+}
