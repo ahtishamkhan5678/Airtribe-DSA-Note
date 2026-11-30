@@ -1,0 +1,30 @@
+class Solution {
+
+    public int lastStoneWeight(int[] stones) {
+        int len = stones.length; // define here len;
+
+        PriorityQueue<Integer> que = new PriorityQueue<>((a,b) ->{
+            return b - a;
+        });
+
+        for(int i = 0; i<len; i++){
+            que.add(stones[i]);
+        }
+
+        while(que.size() > 1) {
+            int heaviest = que.remove();
+            int heaviest2 = que.remove();
+
+            if(heaviest != heaviest2){
+                que.add(heaviest - heaviest2);
+            }
+
+        }
+
+        if(que.isEmpty()){
+            return 0;
+        }
+        return que.remove();
+    }
+
+}
