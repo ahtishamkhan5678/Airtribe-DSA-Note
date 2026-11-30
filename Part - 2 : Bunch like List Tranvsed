@@ -1,0 +1,50 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+class Node {
+    public int data;
+    public Node left;
+    public Node right;
+
+    public Node (int data) {
+        this.data = data;
+        this.left = null;
+        this.right = null;
+        
+    }
+}
+class Main {
+    public static  void levelOrderFlat(Node root) {
+        Queue <Node> que = new ArrayDeque <> (); // initialization
+
+        que.add(root); // push the root 
+
+        while(que.isEmpty() == false ){
+            int len = que.size(); // this is the change for it 
+
+            for (int i = 0; i<len; i++){
+                Node node = que.poll();
+
+                System.out.print(node.data + " ");
+    
+                if(node.left != null){
+                    que.add(node.left);
+                }
+                if(node.right != null){
+                    que.add(node.right);
+                }
+            }
+            
+           System.out.println("******");
+        }
+        
+        
+    }
+    public static void main(String[] args) {
+       Node root = new Node(10);
+       root.left = new Node(20);
+       root.right = new Node(30);
+       root.right.right = new Node(2);
+       levelOrderFlat(root);
+    }
+}
